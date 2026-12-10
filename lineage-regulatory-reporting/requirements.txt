@@ -1,0 +1,6 @@
+dbt-duckdb>=1.9
+duckdb>=1.1
+sqlglot>=25
+requests>=2.31
+matplotlib>=3.7
+openlineage-dbt>=1.20

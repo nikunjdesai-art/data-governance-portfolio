@@ -1,0 +1,7 @@
+regulatory_lineage:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "../data/regulatory.duckdb"
+      threads: 4

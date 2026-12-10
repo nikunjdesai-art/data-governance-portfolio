@@ -1,0 +1,9 @@
+cde,glossary_term,why_critical,owner,steward,rules,rows_checked,failing_rows,min_pass_rate,rules_failed,status
+unique_key,BG-002,Identifies each request; every count and join depends on it,311 Data Owner (role),311 Data Steward (role),DQ-01 DQ-02,50000,0,100.0,0,Healthy
+created_date,BG-003,Starts the service clock; drives volume and time-to-close reporting,311 Data Owner (role),311 Data Steward (role),DQ-03 DQ-10 DQ-14 DQ-15,50000,5279,89.47,1,At risk
+closed_date,BG-004,Stops the service clock; drives time-to-close reporting,Responding agency (role),Agency Data Steward (role),DQ-10 DQ-11 DQ-14,50000,16,99.96,0,Healthy
+status,BG-005,Determines open vs closed counts and backlog,Responding agency (role),Agency Data Steward (role),DQ-09 DQ-12 DQ-15,50000,5902,89.47,2,At risk
+borough,BG-013,Geographic roll-up for borough reporting,311 Data Owner (role),311 Data Steward (role),DQ-04 DQ-13,50000,97,99.9,0,Healthy
+community_board,BG-014,Geographic roll-up for district reporting,311 Data Owner (role),311 Data Steward (role),DQ-13,50000,46,99.91,0,Healthy
+incident_zip,BG-011,Neighborhood reporting and mapping,311 Data Owner (role),311 Data Steward (role),DQ-05 DQ-06,50000,439,99.13,0,Healthy
+latitude/longitude,BG-015,Mapping and spatial analysis,Responding agency (role),Agency Data Steward (role),DQ-07,50000,768,98.46,0,Healthy

@@ -1,0 +1,32 @@
+{
+  "entities": 7,
+  "attributes": 36,
+  "mapped": 36,
+  "relationships": 8,
+  "checks": [
+    {
+      "check": "Every Financial Position row has a Reporting Institution",
+      "result": "pass"
+    },
+    {
+      "check": "Venue LEIs found in GLEIF Legal Entity records",
+      "result": "982 of 982"
+    },
+    {
+      "check": "Segment venues whose operating MIC exists",
+      "result": "2,313 of 2,313"
+    },
+    {
+      "check": "CDEs whose glossary term exists in the glossary",
+      "result": "11 of 13"
+    },
+    {
+      "check": "CDEs that are attributes of Financial or Capital Position",
+      "result": "11 of 13"
+    }
+  ],
+  "cde_terms_missing": [
+    "CET1 Ratio",
+    "Total Capital Ratio"
+  ]
+}

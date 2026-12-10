@@ -1,0 +1,20 @@
+version: 2
+sources:
+  - name: ffiec_cdr
+    description: "FFIEC Central Data Repository, public Call Report bulk file (one quarter, all schedules). Amounts in USD thousands."
+    meta:
+      system_of_origin: "FFIEC CDR public bulk download"
+      owner: "Regulatory Reporting (source owner role)"
+    tables:
+      - name: por
+        description: "Panel of reporters: one row per filing institution."
+        meta: {external_location: "read_csv('../data/raw/POR.tsv', delim='\t', header=true, all_varchar=true)"}
+      - name: rc
+        description: "Schedule RC, Balance Sheet."
+        meta: {external_location: "read_csv('../data/raw/RC.tsv', delim='\t', header=true, all_varchar=true)"}
+      - name: ri
+        description: "Schedule RI, Income Statement (year to date)."
+        meta: {external_location: "read_csv('../data/raw/RI.tsv', delim='\t', header=true, all_varchar=true)"}
+      - name: rcri
+        description: "Schedule RC-R Part I, Regulatory Capital Components and Ratios."
+        meta: {external_location: "read_csv('../data/raw/RCRI.tsv', delim='\t', header=true, all_varchar=true)"}

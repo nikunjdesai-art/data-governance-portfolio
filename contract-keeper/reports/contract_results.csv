@@ -1,0 +1,23 @@
+contract,lineage_node,table,check,cde,expectation,severity,rows_checked,failing_rows,passed
+ffiec-call-report-source,ffiec_cdr.* (source) -> stg_* models,por,IDRSSD present,idrssd,ExpectColumnValuesToNotBeNull,critical,4267,0,True
+ffiec-call-report-source,ffiec_cdr.* (source) -> stg_* models,por,IDRSSD unique,idrssd,ExpectColumnValuesToBeUnique,critical,4267,0,True
+ffiec-call-report-source,ffiec_cdr.* (source) -> stg_* models,rc,Total assets column delivered (domestic),total_assets,ExpectColumnToExist,critical,4267,0,True
+ffiec-call-report-source,ffiec_cdr.* (source) -> stg_* models,rc,Total deposits column delivered (domestic),total_deposits,ExpectColumnToExist,critical,4267,0,True
+ffiec-call-report-source,ffiec_cdr.* (source) -> stg_* models,rc,Every reporter in the panel has a balance sheet row,idrssd,ExpectColumnValuesToBeInSet,high,4267,0,True
+ffiec-call-report-source,ffiec_cdr.* (source) -> stg_* models,rcri,Leverage ratio text is a percentage,tier1_leverage_ratio,ExpectColumnValuesToMatchRegex,high,4186,0,True
+ffiec-call-report-source,ffiec_cdr.* (source) -> stg_* models,rcri,CBLR election flag is 0 or 1,cet1_ratio,ExpectColumnValuesToBeInSet,medium,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,One row per bank,idrssd,ExpectColumnValuesToBeUnique,critical,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Report date is the contracted quarter end,report_date,ExpectColumnValuesToBeInSet,critical,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Total assets present,total_assets,ExpectColumnValuesToNotBeNull,critical,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Total assets positive,total_assets,ExpectColumnValuesToBeBetween,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Net loans within total assets,net_loans_and_leases,ExpectColumnPairValuesAToBeGreaterThanB,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Deposits within total liabilities,total_deposits,ExpectColumnPairValuesAToBeGreaterThanB,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Total deposits present,total_deposits,ExpectColumnValuesToNotBeNull,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Total equity capital present,total_equity_capital,ExpectColumnValuesToNotBeNull,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Net income present,net_income_ytd,ExpectColumnValuesToNotBeNull,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Tier 1 capital present,tier1_capital,ExpectColumnValuesToNotBeNull,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Tier 1 capital not above equity excl. AOCI plus 10%,tier1_capital,ExpectColumnPairValuesAToBeGreaterThanB,medium,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,CET1 ratio between 0 and 100% (where reported),cet1_ratio,ExpectColumnValuesToBeBetween,medium,2341,67,False
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Total capital ratio between 0 and 100% (where reported),total_risk_based_capital_ratio,ExpectColumnValuesToBeBetween,medium,2341,67,False
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,RWA reported unless the bank uses the CBLR,risk_weighted_assets,ExpectColumnValuesToNotBeNull,high,4267,0,True
+rpt-bank-condition-capital,stg_* models -> rpt_bank_condition_capital (report),rpt_bank_condition_capital,Leverage ratio between 0 and 100%,tier1_leverage_ratio,ExpectColumnValuesToBeBetween,medium,4267,10,False

@@ -1,0 +1,47 @@
+# Conceptual -> logical model for the "regulatory & reference data" domain used in this repo.
+# Each logical attribute maps to a physical column; scripts/check_model.py verifies those columns exist.
+entities:
+  Reporting Institution:
+    system_of_origin: FFIEC CDR (panel of reporters)
+    physical: lineage-regulatory-reporting/data/regulatory.duckdb::stg_institutions
+    key: idrssd
+    attributes: {idrssd: idrssd, fdic_cert: fdic_cert, bank_name: bank_name, state: state, filing_type: filing_type}
+  Financial Position:
+    system_of_origin: FFIEC CDR Schedule RC / RI
+    physical: lineage-regulatory-reporting/data/regulatory.duckdb::rpt_bank_condition_capital
+    key: [idrssd, report_date]
+    attributes: {total_assets: total_assets, net_loans_and_leases: net_loans_and_leases, total_deposits: total_deposits, total_liabilities: total_liabilities, total_equity_capital: total_equity_capital, net_income_ytd: net_income_ytd}
+  Capital Position:
+    system_of_origin: FFIEC CDR Schedule RC-R Part I
+    physical: lineage-regulatory-reporting/data/regulatory.duckdb::rpt_bank_condition_capital
+    key: [idrssd, report_date]
+    attributes: {tier1_capital: tier1_capital, tier1_leverage_ratio: tier1_leverage_ratio, cet1_ratio: cet1_ratio, total_risk_based_capital_ratio: total_risk_based_capital_ratio, risk_weighted_assets: risk_weighted_assets}
+  Legal Entity:
+    system_of_origin: GLEIF LEI records
+    physical: reference-data-golden-record/data/gleif_lei_records.csv
+    key: lei
+    attributes: {lei: lei, legal_name: legal_name, legal_country: legal_country, registration_status: registration_status, entity_status: entity_status}
+  Trading Venue:
+    system_of_origin: ISO 10383 MIC (golden record)
+    physical: reference-data-golden-record/output/venue_golden_record.csv
+    key: mic
+    attributes: {mic: mic, operating_mic: operating_mic, market_name: market_name, venue_country: venue_country, lei: lei}
+  Glossary Term:
+    system_of_origin: Business glossary
+    physical: business-glossary/ai-assist-fibo/output/glossary_drafts.csv
+    key: term
+    attributes: {term: term, definition: ai_draft, fibo_iri: fibo_iri, status: status}
+  Critical Data Element:
+    system_of_origin: CDE register
+    physical: lineage-regulatory-reporting/lineage/cde_register.csv
+    key: cde
+    attributes: {cde: cde, glossary_term: glossary_term, owner: owner, steward: steward, source_columns: source_columns, lineage_traced: lineage_traced}
+relationships:
+  - {from: Reporting Institution, to: Financial Position, card: "1..*", label: "files (one per quarter)", join: idrssd}
+  - {from: Reporting Institution, to: Capital Position, card: "1..*", label: "reports", join: idrssd}
+  - {from: Legal Entity, to: Trading Venue, card: "0..*", label: "operates", join: lei}
+  - {from: Trading Venue, to: Trading Venue, card: "0..*", label: "segment of", join: "operating_mic -> mic"}
+  - {from: Critical Data Element, to: Glossary Term, card: "1", label: "is defined by", join: "glossary_term -> term"}
+  - {from: Critical Data Element, to: Financial Position, card: "1", label: "is an attribute of", join: cde}
+  - {from: Critical Data Element, to: Capital Position, card: "1", label: "is an attribute of", join: cde}
+  - {from: Reporting Institution, to: Legal Entity, card: "0..1", label: "identified by (not in Call Report data: gap)", join: none}

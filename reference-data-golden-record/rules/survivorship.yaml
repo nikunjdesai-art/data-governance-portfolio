@@ -1,0 +1,30 @@
+# Survivorship rules for the trading-venue golden record (one row per active MIC).
+# Source precedence follows "who is authoritative for which attribute".
+entity: trading_venue
+key: mic
+scope: "ISO 10383 MICs with STATUS in (ACTIVE, UPDATED)"
+attributes:
+  mic, operating_mic, segment_type, market_name, market_category, city, website:
+    source: ISO 10383            # ISO is the registration authority for MICs
+  venue_country:
+    source: ISO 10383
+  lei:
+    rule: >
+      1) ISO and GLEIF mapping agree -> keep.
+      2) Only one source has an LEI -> keep it and record which source.
+      3) Sources disagree -> keep the LEI whose GLEIF registration is ISSUED; if both or neither are ISSUED,
+         keep the GLEIF mapping value (GLEIF validates the relationship) and open a break.
+  legal_entity_name, legal_country, registration_status, entity_status:
+    source: GLEIF LEI record of the surviving LEI   # GLEIF is authoritative for legal-entity data
+    fallback: ISO 10383 legal entity name when no LEI survives
+breaks:
+  LEI_CONFLICT:            {severity: high,   owner: "Reference Data Steward, Venues", action: "Confirm the operator's LEI with the venue and file a correction with ISO or GLEIF"}
+  LEI_LAPSED:              {severity: medium, owner: "Reference Data Steward, Entities", action: "Ask the entity to renew its LEI; flag for counterparty onboarding checks"}
+  LEI_INACTIVE_ENTITY:     {severity: high,   owner: "Reference Data Steward, Entities", action: "Check for a successor entity and update the venue's LEI"}
+  LEI_MISSING_IN_ISO:      {severity: low,    owner: "Reference Data Steward, Venues", action: "Request ISO 10383 update to carry the LEI"}
+  LEI_MISSING_IN_MAPPING:  {severity: low,    owner: "Reference Data Steward, Venues", action: "Request GLEIF MIC-to-LEI mapping update"}
+  LEI_CHECKSUM_INVALID:    {severity: high,   owner: "Reference Data Steward, Entities", action: "Reject value at intake; correct at source"}
+  COUNTRY_MISMATCH:        {severity: low,    owner: "Reference Data Steward, Venues", action: "Review: venue country can legitimately differ from the operator's legal country"}
+  NAME_MISMATCH:           {severity: low,    owner: "Reference Data Steward, Venues", action: "Review: likely rename or abbreviation; align ISO legal entity name to GLEIF"}
+  MAPPING_TO_INACTIVE_MIC: {severity: medium, owner: "Reference Data Steward, Venues", action: "Retire the mapping or reactivate the MIC"}
+  MAPPING_TO_UNKNOWN_MIC:  {severity: medium, owner: "Reference Data Steward, Venues", action: "Investigate: MIC not present in ISO 10383"}

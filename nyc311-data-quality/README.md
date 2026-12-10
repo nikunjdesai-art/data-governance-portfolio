@@ -22,6 +22,7 @@ pip install -r requirements.txt
 python scripts/fetch_data.py          # writes data/nyc311_sample.csv (git-ignored)
 python scripts/run_checks.py          # writes reports/
 python scripts/drilldown.py
+python scripts/scorecard.py          # CDE register, scorecard, issue log
 ```
 
 The dataset is live and statuses change as agencies update requests, so a later run will give slightly different numbers. Timeliness rules use the run time.
@@ -43,6 +44,14 @@ The dataset is live and statuses change as agencies update requests, so a later 
 | Closed before created | DQ-10 | 16 rows. 14 are under 30 minutes apart; 2 are about 70 days apart. |
 | Non-NYC ZIP | DQ-06 | 2 rows. |
 | Unique key, created date, future dates, Closed without closed_date | DQ-01/02/03/11/14 | 0 failures. |
+
+## Extension: CDE register, scorecard and issue log
+
+`scripts/scorecard.py` turns the rule results into governance artifacts:
+
+- [`governance/cde_register.csv`](governance/cde_register.csv): 8 critical data elements, each with a glossary term, owner and steward roles, rules and status. 2 are **At risk** (`created_date` and `status`, because of DQ-15 and DQ-12).
+- [`reports/scorecard.md`](reports/scorecard.md): pass rates by dimension and by CDE. Overall average pass rate 99.04%; Timeliness is weakest at 94.74%.
+- [`governance/issue_log.csv`](governance/issue_log.csv): 5 issues (2 below threshold, 3 to investigate), each with the agency holding the largest share, severity, target date and age. The log keeps each issue's opened date across runs so aging builds up.
 
 ## What a data quality lead would do next
 

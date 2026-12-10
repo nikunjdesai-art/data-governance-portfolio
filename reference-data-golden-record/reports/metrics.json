@@ -1,0 +1,27 @@
+{
+  "iso_rows": 2893,
+  "active_mics": 2313,
+  "mapping_rows": 1021,
+  "lei_records": 1077,
+  "golden_records": 2313,
+  "with_lei": 1896,
+  "recon": {
+    "both agree": 1021,
+    "conflict resolved by rule": 0,
+    "ISO only": 875,
+    "GLEIF mapping only": 0,
+    "none": 417
+  },
+  "breaks": 1325,
+  "breaks_by_type": {
+    "LEI_MISSING_IN_MAPPING": 875,
+    "NAME_MISMATCH": 154,
+    "COUNTRY_MISMATCH": 105,
+    "LEI_LAPSED": 101,
+    "LEI_INACTIVE_ENTITY": 90
+  },
+  "checks_passed": 6,
+  "checks": 8,
+  "checksum_invalid": 0,
+  "mics_with_multiple_mapped_leis": 0
+}

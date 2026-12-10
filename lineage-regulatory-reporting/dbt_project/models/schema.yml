@@ -1,0 +1,77 @@
+version: 2
+# Catalog metadata lives with the models (catalog-as-code). OpenMetadata and DataHub both ingest
+# dbt descriptions, owners and `meta` tags, the same constructs as Collibra / Informatica CDGC
+# glossary links, stewardship and critical-data-element (CDE) flags.
+models:
+  - name: rpt_bank_condition_capital
+    description: "Bank condition and capital summary for the quarter, one row per Call Report filer."
+    meta:
+      owner: "Regulatory Reporting Lead (role)"
+      steward: "Finance Data Steward (role)"
+      domain: "Regulatory reporting"
+      bcbs239_principle: "P3 Accuracy and integrity; P6 Adaptability"
+    config:
+      tags: ["regulatory", "report"]
+    columns:
+      - name: idrssd
+        description: "Federal Reserve RSSD ID, the unique identifier of the reporting institution."
+        meta: {cde: true, glossary_term: "Reporting Institution Identifier", classification: "Public"}
+        data_tests: [unique, not_null]
+      - name: fdic_cert
+        description: "FDIC certificate number."
+        meta: {cde: false, classification: "Public"}
+      - name: bank_name
+        description: "Legal name of the reporting institution as filed."
+        meta: {cde: false, classification: "Public"}
+      - name: state
+        description: "State of the institution's address."
+        meta: {cde: false, classification: "Public"}
+      - name: filing_type
+        description: "Call Report form filed: 031 (foreign offices), 041 or 051."
+        meta: {cde: false, classification: "Public"}
+      - name: report_date
+        description: "Quarter-end report date. Set from the run variable, not read from the source file."
+        meta: {cde: true, glossary_term: "Reporting Period", classification: "Public"}
+      - name: total_assets
+        description: "Total assets, USD thousands (RC item 12, MDRM 2170)."
+        meta: {cde: true, glossary_term: "Total Assets", classification: "Public"}
+        data_tests: [not_null]
+      - name: net_loans_and_leases
+        description: "Loans and leases net of unearned income and allowance, USD thousands (MDRM B529)."
+        meta: {cde: true, glossary_term: "Net Loans and Leases", classification: "Public"}
+      - name: total_deposits
+        description: "Total deposits, domestic plus foreign offices, USD thousands (MDRM 2200)."
+        meta: {cde: true, glossary_term: "Total Deposits", classification: "Public"}
+      - name: total_liabilities
+        description: "Total liabilities, USD thousands (MDRM 2948)."
+        meta: {cde: true, glossary_term: "Total Liabilities", classification: "Public"}
+      - name: total_equity_capital
+        description: "Total bank equity capital, USD thousands (MDRM 3210)."
+        meta: {cde: true, glossary_term: "Total Equity Capital", classification: "Public"}
+      - name: net_income_ytd
+        description: "Net income year to date, USD thousands (RI item 14, MDRM 4340)."
+        meta: {cde: true, glossary_term: "Net Income", classification: "Public"}
+      - name: tier1_capital
+        description: "Tier 1 capital, USD thousands (MDRM 8274)."
+        meta: {cde: true, glossary_term: "Tier 1 Capital", classification: "Public"}
+      - name: tier1_leverage_ratio
+        description: "Tier 1 leverage ratio, percent (MDRM 7204)."
+        meta: {cde: true, glossary_term: "Tier 1 Leverage Ratio", classification: "Public"}
+        data_tests:
+          - not_null:
+              config: {severity: warn}
+      - name: cet1_ratio
+        description: "Common equity tier 1 capital ratio, percent (MDRM P793). Not reported by banks using the community bank leverage ratio."
+        meta: {cde: true, glossary_term: "CET1 Ratio", classification: "Public"}
+      - name: total_risk_based_capital_ratio
+        description: "Total risk-based capital ratio, percent (MDRM 7205)."
+        meta: {cde: true, glossary_term: "Total Capital Ratio", classification: "Public"}
+      - name: risk_weighted_assets
+        description: "Total risk-weighted assets, USD thousands (MDRM A223)."
+        meta: {cde: true, glossary_term: "Risk-Weighted Assets", classification: "Public"}
+      - name: cblr_opt_in
+        description: "True when the bank opted into the community bank leverage ratio framework (MDRM LE74)."
+        meta: {cde: false, classification: "Public"}
+      - name: balance_sheet_break
+        description: "Control field: total liabilities and capital minus (liabilities + minority interest + equity). Should be 0."
+        meta: {cde: false, control: true, classification: "Public"}

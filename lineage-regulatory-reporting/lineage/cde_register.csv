@@ -1,0 +1,14 @@
+cde,glossary_term,definition,owner,steward,source_columns,lineage_traced,tests
+idrssd,Reporting Institution Identifier,"Federal Reserve RSSD ID, the unique identifier of the reporting institution.",Regulatory Reporting Lead (role),Finance Data Steward (role),IDRSSD,yes,unique_rpt_bank_condition_capital_idrssd (pass); not_null_rpt_bank_condition_capital_idrssd (pass)
+report_date,Reporting Period,"Quarter-end report date. Set from the run variable, not read from the source file.",Regulatory Reporting Lead (role),Finance Data Steward (role),none (run variable),no,none yet
+total_assets,Total Assets,"Total assets, USD thousands (RC item 12, MDRM 2170).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFD2170; RCON2170,yes,assert_balance_sheet_balances (pass); not_null_rpt_bank_condition_capital_total_assets (pass)
+net_loans_and_leases,Net Loans and Leases,"Loans and leases net of unearned income and allowance, USD thousands (MDRM B529).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFDB529; RCONB529,yes,none yet
+total_deposits,Total Deposits,"Total deposits, domestic plus foreign offices, USD thousands (MDRM 2200).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFN2200; RCON2200,yes,none yet
+total_liabilities,Total Liabilities,"Total liabilities, USD thousands (MDRM 2948).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFD2948; RCON2948,yes,none yet
+total_equity_capital,Total Equity Capital,"Total bank equity capital, USD thousands (MDRM 3210).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFD3210; RCON3210,yes,none yet
+net_income_ytd,Net Income,"Net income year to date, USD thousands (RI item 14, MDRM 4340).",Regulatory Reporting Lead (role),Finance Data Steward (role),RIAD4340,yes,none yet
+tier1_capital,Tier 1 Capital,"Tier 1 capital, USD thousands (MDRM 8274).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFA8274; RCOA8274,yes,none yet
+tier1_leverage_ratio,Tier 1 Leverage Ratio,"Tier 1 leverage ratio, percent (MDRM 7204).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFA7204; RCOA7204,yes,"assert_leverage_ratio_in_range (warn, 10 rows); not_null_rpt_bank_condition_capital_tier1_leverage_ratio (pass)"
+cet1_ratio,CET1 Ratio,"Common equity tier 1 capital ratio, percent (MDRM P793). Not reported by banks using the community bank leverage ratio.",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFAP793; RCOAP793,yes,assert_risk_based_ratios_present (pass)
+total_risk_based_capital_ratio,Total Capital Ratio,"Total risk-based capital ratio, percent (MDRM 7205).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFA7205; RCOA7205,yes,none yet
+risk_weighted_assets,Risk-Weighted Assets,"Total risk-weighted assets, USD thousands (MDRM A223).",Regulatory Reporting Lead (role),Finance Data Steward (role),RCFAA223; RCOAA223,yes,none yet

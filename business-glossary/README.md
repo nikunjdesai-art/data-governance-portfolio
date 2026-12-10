@@ -2,6 +2,10 @@
 
 A business glossary and data dictionary template, filled in for the public NYC 311 Service Requests dataset.
 
+## AI-assisted extension (finance terms)
+
+[`ai-assist-fibo/`](ai-assist-fibo/) applies the same workflow to 25 finance terms from the regulatory-lineage and reference-data projects. A local open model drafts definitions grounded in FIBO, automatic checks triage them (12 ready for review, 13 flagged), and nothing is approved without a steward decision.
+
 ## What's here
 
 | File | What it is |

@@ -1,0 +1,34 @@
+# Runs the governance checks on every push and pull request, and weekly.
+# Not yet run on GitHub: the repo is a local preview. Each step was run locally on 10 Dec 2026.
+name: governance-checks
+on:
+  push:
+  pull_request:
+  schedule: [{cron: "0 6 * * 1"}]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install
+        run: pip install -r requirements-all.txt
+      - name: NYC 311 data quality rules + scorecard
+        working-directory: nyc311-data-quality
+        run: python scripts/fetch_data.py && python scripts/run_checks.py && python scripts/drilldown.py && python scripts/scorecard.py
+      - name: Regulatory lineage (dbt + OpenLineage) and lineage coverage
+        run: bash lineage-regulatory-reporting/run_all.sh
+      - name: Data contracts on CDEs along the lineage
+        run: python contract-keeper/scripts/run_contracts.py
+      - name: Reference-data golden record
+        working-directory: reference-data-golden-record
+        run: python scripts/fetch_data.py && python scripts/build_golden_record.py
+      - name: Logical model vs physical data
+        run: python governance-policy-operating-model/scripts/check_model.py
+      - name: Policy-as-code (fails the build on blocking controls)
+        run: python governance-automation/scripts/check_policy.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: governance-reports
+          path: "**/reports/*.md"

@@ -1,0 +1,9 @@
+check,dimension,passed,failing_rows,rows_checked,pass_rate
+MIC is unique,Uniqueness,True,0,2313,100.0
+MIC is 4 alphanumeric characters,Validity,True,0,2313,100.0
+Operating MIC exists in the record set,Consistency,True,0,2313,100.0
+Venue country is a 2-letter code,Validity,True,0,2313,100.0
+LEI format (where present),Validity,True,0,1896,100.0
+LEI populated,Completeness,False,417,2313,81.97
+Legal entity name populated,Completeness,True,0,2313,100.0
+Surviving LEI is ISSUED (where present),Currency,False,191,1896,89.93

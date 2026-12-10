@@ -1,0 +1,31 @@
+# Data contract at the SOURCE node of the lineage (FFIEC CDR bulk files -> dbt staging).
+# Layout follows the Open Data Contract Standard (ODCS v3); `quality` checks run with GX Core.
+apiVersion: v3.0.0
+kind: DataContract
+id: ffiec-call-report-source
+name: FFIEC Call Report source files
+version: 1.0.0
+status: active
+lineage_node: "ffiec_cdr.* (source) -> stg_* models"
+team:
+  - {role: producer, name: "FFIEC Central Data Repository (public)"}
+  - {role: consumer_owner, name: "Regulatory Reporting Lead (role)"}
+  - {role: steward, name: "Finance Data Steward (role)"}
+sla:
+  - {property: frequency, value: quarterly}
+  - {property: latency, value: "Bulk file refreshed after each quarter's filing deadline"}
+escalation: ["Finance Data Steward (role)", "Regulatory Reporting Lead (role)", "Data Governance Council"]
+schema:
+  - table: por
+    quality:
+      - {name: "IDRSSD present", cde: idrssd, gx: ExpectColumnValuesToNotBeNull, kwargs: {column: IDRSSD}, severity: critical}
+      - {name: "IDRSSD unique", cde: idrssd, gx: ExpectColumnValuesToBeUnique, kwargs: {column: IDRSSD}, severity: critical}
+  - table: rc
+    quality:
+      - {name: "Total assets column delivered (domestic)", cde: total_assets, gx: ExpectColumnToExist, kwargs: {column: RCON2170}, severity: critical}
+      - {name: "Total deposits column delivered (domestic)", cde: total_deposits, gx: ExpectColumnToExist, kwargs: {column: RCON2200}, severity: critical}
+      - {name: "Every reporter in the panel has a balance sheet row", cde: idrssd, gx: ExpectColumnValuesToBeInSet, kwargs: {column: IDRSSD, value_set: "@por.IDRSSD"}, severity: high}
+  - table: rcri
+    quality:
+      - {name: "Leverage ratio text is a percentage", cde: tier1_leverage_ratio, gx: ExpectColumnValuesToMatchRegex, kwargs: {column: RCOA7204, regex: '^-?[0-9]+(\.[0-9]+)?%$'}, severity: high, where_present: true}
+      - {name: "CBLR election flag is 0 or 1", cde: cet1_ratio, gx: ExpectColumnValuesToBeInSet, kwargs: {column: RCOALE74, value_set: ["0", "1"]}, severity: medium, where_present: true}

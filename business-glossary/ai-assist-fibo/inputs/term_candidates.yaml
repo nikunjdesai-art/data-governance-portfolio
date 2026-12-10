@@ -1,0 +1,27 @@
+# Candidate finance terms, extracted from the fields used in two projects in this repo.
+# `aliases` are search hints for FIBO matching, chosen by the glossary author (a human input, recorded here).
+- {term: "Reporting Institution Identifier", project: lineage-regulatory-reporting, field: idrssd, usage: "Federal Reserve RSSD ID that uniquely identifies each bank filing a Call Report.", aliases: []}
+- {term: "Reporting Period", project: lineage-regulatory-reporting, field: report_date, usage: "Quarter-end date the Call Report figures refer to.", aliases: ["reporting period"]}
+- {term: "Total Assets", project: lineage-regulatory-reporting, field: total_assets, usage: "Total assets on the bank balance sheet (Call Report Schedule RC), in USD thousands.", aliases: []}
+- {term: "Net Loans and Leases", project: lineage-regulatory-reporting, field: net_loans_and_leases, usage: "Loans and leases net of unearned income and allowance for credit losses.", aliases: ["loan"]}
+- {term: "Total Deposits", project: lineage-regulatory-reporting, field: total_deposits, usage: "Deposits held in domestic and foreign offices.", aliases: ["deposit account"]}
+- {term: "Total Liabilities", project: lineage-regulatory-reporting, field: total_liabilities, usage: "Total liabilities on the bank balance sheet.", aliases: ["liability"]}
+- {term: "Total Equity Capital", project: lineage-regulatory-reporting, field: total_equity_capital, usage: "Total bank equity capital on the balance sheet.", aliases: ["owners equity", "equity"]}
+- {term: "Net Income", project: lineage-regulatory-reporting, field: net_income_ytd, usage: "Year-to-date net income from the income statement (Schedule RI).", aliases: ["net income", "income"]}
+- {term: "Tier 1 Capital", project: lineage-regulatory-reporting, field: tier1_capital, usage: "Tier 1 capital reported on Schedule RC-R Part I.", aliases: []}
+- {term: "Common Equity Tier 1 Ratio", project: lineage-regulatory-reporting, field: cet1_ratio, usage: "Common equity tier 1 capital divided by risk-weighted assets, in percent.", aliases: ["common equity tier 1"]}
+- {term: "Additional Tier 1 Capital", project: lineage-regulatory-reporting, field: tier1_capital, usage: "Component of tier 1 capital beyond common equity tier 1.", aliases: []}
+- {term: "Tier 1 Leverage Ratio", project: lineage-regulatory-reporting, field: tier1_leverage_ratio, usage: "Tier 1 capital divided by average total consolidated assets, in percent.", aliases: ["leverage ratio"]}
+- {term: "Risk-Weighted Assets", project: lineage-regulatory-reporting, field: risk_weighted_assets, usage: "Assets weighted by credit and other risk for capital ratio calculations.", aliases: ["risk weighted asset"]}
+- {term: "Depository Institution", project: lineage-regulatory-reporting, field: filing_type, usage: "Banks and savings institutions that file Call Reports.", aliases: []}
+- {term: "Financial Institution", project: lineage-regulatory-reporting, field: bank_name, usage: "An institution that files a Call Report.", aliases: []}
+- {term: "Legal Entity Identifier", project: reference-data-golden-record, field: lei, usage: "20-character ISO 17442 code identifying the legal entity that operates a trading venue.", aliases: []}
+- {term: "Market Identifier", project: reference-data-golden-record, field: mic, usage: "ISO 10383 four-character code identifying a trading venue or market segment.", aliases: ["market identifier code"]}
+- {term: "Operating-Level Market Identifier", project: reference-data-golden-record, field: operating_mic, usage: "The MIC of the entity operating a venue; segment MICs roll up to it.", aliases: []}
+- {term: "Market Segment-Level Market Identifier", project: reference-data-golden-record, field: segment_type, usage: "A MIC identifying a segment of an operating market.", aliases: []}
+- {term: "Registration Status", project: reference-data-golden-record, field: lei_registration_status, usage: "Status of an LEI registration, e.g. ISSUED, LAPSED or RETIRED.", aliases: []}
+- {term: "Lapsed Status", project: reference-data-golden-record, field: lei_registration_status, usage: "An LEI whose registration was not renewed on time.", aliases: []}
+- {term: "Legal Entity Identifier Registration Authority", project: reference-data-golden-record, field: lei, usage: "The body that manages the LEI system (GLEIF).", aliases: ["Legal Entity Identifier registration authority"]}
+- {term: "MIC Registration Authority", project: reference-data-golden-record, field: mic, usage: "The body that maintains the ISO 10383 MIC list.", aliases: []}
+- {term: "Business Registry", project: reference-data-golden-record, field: legal_entity_name, usage: "Official register where a legal entity is registered.", aliases: []}
+- {term: "Trading Venue", project: reference-data-golden-record, field: market_name, usage: "Exchange or other venue where financial instruments are traded, identified by a MIC.", aliases: ["exchange", "trading venue"]}

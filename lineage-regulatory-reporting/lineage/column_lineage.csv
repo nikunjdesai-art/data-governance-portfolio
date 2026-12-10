@@ -1,0 +1,37 @@
+report_column,staging_column,source_table,source_column,source_caption,traced
+idrssd,stg_institutions.idrssd,FFIEC Call Report POR,IDRSSD,,yes
+fdic_cert,stg_institutions.fdic_cert,FFIEC Call Report POR,FDIC Certificate Number,Institution register field,yes
+bank_name,stg_institutions.bank_name,FFIEC Call Report POR,Financial Institution Name,Institution register field,yes
+state,stg_institutions.state,FFIEC Call Report POR,Financial Institution State,Institution register field,yes
+filing_type,stg_institutions.filing_type,FFIEC Call Report POR,Financial Institution Filing Type,Institution register field,yes
+report_date,,,,,no
+total_assets,stg_balance_sheet.total_assets,FFIEC Call Report RC,RCFD2170,TOTAL ASSETS,yes
+total_assets,stg_balance_sheet.total_assets,FFIEC Call Report RC,RCON2170,TOTAL ASSETS,yes
+net_loans_and_leases,stg_balance_sheet.net_loans_and_leases,FFIEC Call Report RC,RCFDB529,"LOANS & LEASES, NET UNEARN INC&ALLOW",yes
+net_loans_and_leases,stg_balance_sheet.net_loans_and_leases,FFIEC Call Report RC,RCONB529,"LOANS & LEASES, NET UNEARN INC&ALLOW",yes
+total_deposits,stg_balance_sheet.total_deposits,FFIEC Call Report RC,RCFN2200,TOTAL DEPOSITS,yes
+total_deposits,stg_balance_sheet.total_deposits,FFIEC Call Report RC,RCON2200,TOTAL DEPOSITS,yes
+total_liabilities,stg_balance_sheet.total_liabilities,FFIEC Call Report RC,RCFD2948,TOTAL LIABILITIES,yes
+total_liabilities,stg_balance_sheet.total_liabilities,FFIEC Call Report RC,RCON2948,TOTAL LIABILITIES,yes
+total_equity_capital,stg_balance_sheet.total_equity_capital,FFIEC Call Report RC,RCFD3210,TOTAL EQUITY CAPITAL,yes
+total_equity_capital,stg_balance_sheet.total_equity_capital,FFIEC Call Report RC,RCON3210,TOTAL EQUITY CAPITAL,yes
+net_income_ytd,stg_income.net_income_ytd,FFIEC Call Report RI,RIAD4340,NET INCOME,yes
+tier1_capital,stg_regulatory_capital.tier1_capital,FFIEC Call Report RCRI,RCFA8274,TIER 1 CPTL ALLWBL UNDR RISK-BASED,yes
+tier1_capital,stg_regulatory_capital.tier1_capital,FFIEC Call Report RCRI,RCOA8274,TIER 1 CPTL ALLWBL UNDR RISK-BASED,yes
+tier1_leverage_ratio,stg_regulatory_capital.tier1_leverage_ratio,FFIEC Call Report RCRI,RCFA7204,TIER 1 LEVERAGE CAPITAL RATIO,yes
+tier1_leverage_ratio,stg_regulatory_capital.tier1_leverage_ratio,FFIEC Call Report RCRI,RCOA7204,TIER 1 LEVERAGE CAPITAL RATIO,yes
+cet1_ratio,stg_regulatory_capital.cet1_ratio,FFIEC Call Report RCRI,RCFAP793,CAP RATIO COM EQTY TIER1 CAP RATIO,yes
+cet1_ratio,stg_regulatory_capital.cet1_ratio,FFIEC Call Report RCRI,RCOAP793,CAP RATIO COM EQTY TIER1 CAP RATIO,yes
+total_risk_based_capital_ratio,stg_regulatory_capital.total_risk_based_capital_ratio,FFIEC Call Report RCRI,RCFA7205,TOTAL RISK-BASED CAPITAL RATIO,yes
+total_risk_based_capital_ratio,stg_regulatory_capital.total_risk_based_capital_ratio,FFIEC Call Report RCRI,RCOA7205,TOTAL RISK-BASED CAPITAL RATIO,yes
+risk_weighted_assets,stg_regulatory_capital.risk_weighted_assets,FFIEC Call Report RCRI,RCFAA223,RISK-WEIGHTED ASSETS,yes
+risk_weighted_assets,stg_regulatory_capital.risk_weighted_assets,FFIEC Call Report RCRI,RCOAA223,RISK-WEIGHTED ASSETS,yes
+cblr_opt_in,stg_regulatory_capital.cblr_opt_in,FFIEC Call Report RCRI,RCOALE74,Do you qualify for and opt-in to CBL,yes
+balance_sheet_break,stg_balance_sheet.minority_interest,FFIEC Call Report RC,RCFD3000,MINORITY INT. IN CONSOL. SUBSIDIARIE,yes
+balance_sheet_break,stg_balance_sheet.minority_interest,FFIEC Call Report RC,RCON3000,MINORITY INT. IN CONSOL. SUBSIDIARIE,yes
+balance_sheet_break,stg_balance_sheet.total_equity_capital,FFIEC Call Report RC,RCFD3210,TOTAL EQUITY CAPITAL,yes
+balance_sheet_break,stg_balance_sheet.total_equity_capital,FFIEC Call Report RC,RCON3210,TOTAL EQUITY CAPITAL,yes
+balance_sheet_break,stg_balance_sheet.total_liabilities,FFIEC Call Report RC,RCFD2948,TOTAL LIABILITIES,yes
+balance_sheet_break,stg_balance_sheet.total_liabilities,FFIEC Call Report RC,RCON2948,TOTAL LIABILITIES,yes
+balance_sheet_break,stg_balance_sheet.total_liabilities_and_capital,FFIEC Call Report RC,RCFD3300,"TOT LIAB, RESERVE & CAPITAL ACCOUNTS",yes
+balance_sheet_break,stg_balance_sheet.total_liabilities_and_capital,FFIEC Call Report RC,RCON3300,"TOT LIAB, RESERVE & CAPITAL ACCOUNTS",yes

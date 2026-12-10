@@ -1,0 +1,11 @@
+policy,control,compliant,in_scope,rate,blocking,note
+POL-01,CDE has an owner role and a steward role,21,21,100.0,True,
+POL-02,CDE is linked to a glossary term that exists,19,21,90.5,False,
+POL-02,CDE's glossary definition is steward-approved,0,13,0.0,False,FFIEC CDEs only; FIBO-based drafts await steward review
+POL-03,CDE has at least one automated DQ rule or contract check,20,21,95.2,False,
+POL-04,Regulatory-report CDE traced to its system of origin,12,13,92.3,False,
+POL-05,"Failing DQ rule has an issue with owner, target date and age",2,2,100.0,True,
+POL-05,Contract breach logged with first contact and escalation path,3,3,100.0,True,
+POL-06,Golden record has one row per key (MIC),1,1,100.0,True,
+POL-07,No AI-drafted term published without steward approval,25,25,100.0,True,
+POL-08,Regulatory-report CDE covered by a data contract check,12,13,92.3,False,

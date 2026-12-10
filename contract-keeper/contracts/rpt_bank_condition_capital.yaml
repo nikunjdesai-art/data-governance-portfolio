@@ -1,0 +1,37 @@
+# Data contract at the REPORT node of the lineage (rpt_bank_condition_capital -> report consumers).
+apiVersion: v3.0.0
+kind: DataContract
+id: rpt-bank-condition-capital
+name: Bank condition and capital report
+version: 1.0.0
+status: active
+lineage_node: "stg_* models -> rpt_bank_condition_capital (report)"
+team:
+  - {role: producer_owner, name: "Regulatory Reporting Lead (role)"}
+  - {role: steward, name: "Finance Data Steward (role)"}
+  - {role: consumer, name: "Capital and liquidity reporting (role)"}
+sla:
+  - {property: frequency, value: quarterly}
+  - {property: report_date, value: "2026-09-30"}
+escalation: ["Finance Data Steward (role)", "Regulatory Reporting Lead (role)", "Data Governance Council"]
+schema:
+  - table: rpt_bank_condition_capital
+    quality:
+      - {name: "One row per bank", cde: idrssd, gx: ExpectColumnValuesToBeUnique, kwargs: {column: idrssd}, severity: critical}
+      - {name: "Report date is the contracted quarter end", cde: report_date, gx: ExpectColumnValuesToBeInSet, kwargs: {column: report_date_text, value_set: ["2026-09-30"]}, severity: critical}
+      - {name: "Total assets present", cde: total_assets, gx: ExpectColumnValuesToNotBeNull, kwargs: {column: total_assets}, severity: critical}
+      - {name: "Total assets positive", cde: total_assets, gx: ExpectColumnValuesToBeBetween, kwargs: {column: total_assets, min_value: 1}, severity: high}
+      - {name: "Net loans within total assets", cde: net_loans_and_leases, gx: ExpectColumnPairValuesAToBeGreaterThanB, kwargs: {column_A: total_assets, column_B: net_loans_and_leases, or_equal: true, ignore_row_if: either_value_is_missing}, severity: high}
+      - {name: "Deposits within total liabilities", cde: total_deposits, gx: ExpectColumnPairValuesAToBeGreaterThanB, kwargs: {column_A: total_liabilities, column_B: total_deposits, or_equal: true, ignore_row_if: either_value_is_missing}, severity: high}
+      - {name: "Total deposits present", cde: total_deposits, gx: ExpectColumnValuesToNotBeNull, kwargs: {column: total_deposits}, severity: high}
+      - {name: "Total equity capital present", cde: total_equity_capital, gx: ExpectColumnValuesToNotBeNull, kwargs: {column: total_equity_capital}, severity: high}
+      - {name: "Net income present", cde: net_income_ytd, gx: ExpectColumnValuesToNotBeNull, kwargs: {column: net_income_ytd}, severity: high}
+      - {name: "Tier 1 capital present", cde: tier1_capital, gx: ExpectColumnValuesToNotBeNull, kwargs: {column: tier1_capital}, severity: high}
+      # v1 of this check compared Tier 1 capital with total equity + 10% and breached for 1,633 banks.
+      # All 1,633 had negative accumulated other comprehensive income (AOCI), which reduces equity but is
+      # excluded from regulatory capital for most banks. v2 adds AOCI back before comparing: 0 breaches.
+      - {name: "Tier 1 capital not above equity excl. AOCI plus 10%", cde: tier1_capital, gx: ExpectColumnPairValuesAToBeGreaterThanB, kwargs: {column_A: equity_ex_aoci_plus_10pct, column_B: tier1_capital, or_equal: true, ignore_row_if: either_value_is_missing}, severity: medium}
+      - {name: "CET1 ratio between 0 and 100% (where reported)", where_present: true, cde: cet1_ratio, gx: ExpectColumnValuesToBeBetween, kwargs: {column: cet1_ratio, min_value: 0, max_value: 100}, severity: medium}
+      - {name: "Total capital ratio between 0 and 100% (where reported)", where_present: true, cde: total_risk_based_capital_ratio, gx: ExpectColumnValuesToBeBetween, kwargs: {column: total_risk_based_capital_ratio, min_value: 0, max_value: 100}, severity: medium}
+      - {name: "RWA reported unless the bank uses the CBLR", cde: risk_weighted_assets, gx: ExpectColumnValuesToNotBeNull, kwargs: {column: rwa_if_required}, severity: high}
+      - {name: "Leverage ratio between 0 and 100%", cde: tier1_leverage_ratio, gx: ExpectColumnValuesToBeBetween, kwargs: {column: tier1_leverage_ratio, min_value: 0, max_value: 100}, severity: medium}

@@ -1,0 +1,4 @@
+pandas>=2.0
+pyyaml>=6.0
+duckdb>=1.1
+matplotlib>=3.7

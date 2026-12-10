@@ -1,0 +1,15 @@
+name: regulatory_lineage
+version: "1.0.0"
+config-version: 2
+profile: regulatory_lineage
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+vars:
+  report_date: "2026-09-30"
+models:
+  regulatory_lineage:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

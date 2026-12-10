@@ -1,0 +1,12 @@
+{
+  "contracts": 2,
+  "checks": 22,
+  "passed": 19,
+  "breaches": 3,
+  "cdes": 13,
+  "cde_checked_before": 4,
+  "cde_checked_after": 12,
+  "untested": [
+    "total_liabilities"
+  ]
+}

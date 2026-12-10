@@ -1,0 +1,6 @@
+dimension,rules,passed,avg_pass_rate,worst_rule
+Completeness,4,4,99.4,DQ-07 (98.46%)
+Consistency,4,3,99.65,DQ-12 (98.73%)
+Timeliness,2,1,94.74,DQ-15 (89.47%)
+Uniqueness,1,1,100.0,DQ-02 (100.00%)
+Validity,4,4,99.97,DQ-04 (99.90%)

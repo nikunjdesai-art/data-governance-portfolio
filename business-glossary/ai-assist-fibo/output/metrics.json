@@ -1,0 +1,12 @@
+{
+  "terms": 25,
+  "grounded": 19,
+  "ready": 12,
+  "rework": 13,
+  "median_overlap": 0.22,
+  "seconds": 92,
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "fibo_concepts": 5033,
+  "fibo_version": "edmcouncil/fibo master @ 33a92cd 2026-10-27",
+  "approved": 0
+}

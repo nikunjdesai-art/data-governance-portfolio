@@ -1,0 +1,13 @@
+activity,Data Governance Council,Data Governance Lead,Data Owner,Data Steward,Data Producer,Data Consumer
+Approve policy and standards,A,R,C,C,I,I
+Designate a CDE,A,C,R,R,C,C
+Write and approve business definitions,I,C,A,R,C,C
+Design data quality rules and thresholds,I,C,A,R,C,C
+Run DQ checks and publish scorecards,I,A,I,R,C,I
+Triage and remediate DQ issues,I,C,A,R,R,C
+Approve exceptions,A,R,R,C,I,I
+Maintain lineage for regulatory CDEs,I,A,C,R,R,I
+Agree data contracts,I,C,A,R,R,R
+Maintain reference data golden record,I,C,A,R,C,I
+Review AI-drafted metadata,I,C,A,R,I,I
+Report governance KPIs,I,R,C,C,I,I

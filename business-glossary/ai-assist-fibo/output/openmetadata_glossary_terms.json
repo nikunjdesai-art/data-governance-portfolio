@@ -1,0 +1,447 @@
+[
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "ReportingInstitutionIdentifier",
+    "displayName": "Reporting Institution Identifier",
+    "description": "A unique identifier assigned to each financial institution by the Federal Reserve System, which serves as a standardized way to track and report on banking activities across different institutions.",
+    "status": "Draft",
+    "references": [],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "ReportingPeriod",
+    "displayName": "Reporting Period",
+    "description": "The specific time frame within which financial reports and other relevant information are compiled and analyzed by banks' data governance teams.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/Documents/hasReportingPeriod"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "TotalAssets",
+    "displayName": "Total Assets",
+    "description": "The total value of all financial resources held by a bank on its balance sheet as reported in the Call Report Schedule RC, measured in thousands of US dollars.",
+    "status": "Draft",
+    "references": [],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "NetLoansandLeases",
+    "displayName": "Net Loans and Leases",
+    "description": "Loans and leases adjusted for unearned income and allowances for credit losses, reflecting the financial health of a company's assets.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/LOAN/LoansGeneral/Loans/Loan"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "TotalDeposits",
+    "displayName": "Total Deposits",
+    "description": "All funds held in domestic and foreign branches as records of deposited money for safekeeping and management.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/DepositAccount"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "TotalLiabilities",
+    "displayName": "Total Liabilities",
+    "description": "All obligations and debts owed by a financial institution on its balance sheet, including deposits, loans, and other financial assets and liabilities.",
+    "status": "Draft",
+    "references": [],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "TotalEquityCapital",
+    "displayName": "Total Equity Capital",
+    "description": "The total amount of paid-in capital and retained earnings reported on a bank's balance sheet as its own capital component.",
+    "status": "Draft",
+    "references": [],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "NetIncome",
+    "displayName": "Net Income",
+    "description": "The year-to-date earnings derived from the company's financial statements on its income statement (Schedule RI).",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/Income"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "Tier1Capital",
+    "displayName": "Tier 1 Capital",
+    "description": "Common equity capital (CET1) and additional capital instruments (AT1), reflecting the bank's measured capital adequacy as per FIBO ontology.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/EuropeanSecurities/EUSecuritiesRestrictions/Tier1Capital"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "CommonEquityTier1Ratio",
+    "displayName": "Common Equity Tier 1 Ratio",
+    "description": "A bank's core capital relative to its risk-weighted assets as a percentage, indicating financial strength and risk management efficiency.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/EuropeanSecurities/EUSecuritiesRestrictions/CommonEquityTier1"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "AdditionalTier1Capital",
+    "displayName": "Additional Tier 1 Capital",
+    "description": "Supplementary subordinated debt instruments that contribute to tier 1 capital beyond common equity, making up part of the total Tier 1 capital beyond Common Equity Tier 1.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/EuropeanSecurities/EUSecuritiesRestrictions/AdditionalTier1Capital"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "Tier1LeverageRatio",
+    "displayName": "Tier 1 Leverage Ratio",
+    "description": "A bank's capital adequacy relative to its total assets, expressed as a percentage.",
+    "status": "Draft",
+    "references": [],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "Risk-WeightedAssets",
+    "displayName": "Risk-Weighted Assets",
+    "description": "Quantifies assets based on their credit and operational risks, influencing capital adequacy ratios.",
+    "status": "Draft",
+    "references": [],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "DepositoryInstitution",
+    "displayName": "Depository Institution",
+    "description": "Banks and savings institutions that report their activities through the Federal Reserve System's Call Report process.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/DepositoryInstitution"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "FinancialInstitution",
+    "displayName": "Financial Institution",
+    "description": "An organization filing a Call Report, which includes both governmental agencies and privately-owned entities managing funds and investing them in various financial assets.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/FinancialServicesEntities/FinancialInstitution"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "LegalEntityIdentifier",
+    "displayName": "Legal Entity Identifier",
+    "description": "A 20-character alphanumeric code assigned to each legal person operating a trading venue, uniquely identifying them according to ISO 17442 standards.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/LegalEntityIdentifier"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "MarketIdentifier",
+    "displayName": "Market Identifier",
+    "description": "An ISO 10383 four-character code specifying a unique method for identifying trading venues or market segments within financial markets.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketIdentifier"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "Operating-LevelMarketIdentifier",
+    "displayName": "Operating-Level Market Identifier",
+    "description": "The unique identifier assigned to each venue operated by an entity within a specified market or country, serving as a hierarchical basis for aggregating and reporting market information.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/OperatingLevelMarketIdentifier"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "MarketSegment-LevelMarketIdentifier",
+    "displayName": "Market Segment-Level Market Identifier",
+    "description": "A particular part of an exchange where specialized trading occurs, often regulated differently from others.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/MarketSegmentLevelMarketIdentifier"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "RegistrationStatus",
+    "displayName": "Registration Status",
+    "description": "The current state of a Legal Entity Identifier (LEI) registration, including statuses like ISSUED, LAPSED, and RETIRED.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/RegistrationStatus"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "LapsedStatus",
+    "displayName": "Lapsed Status",
+    "description": "An Entity Identifier (LEI) that did not renew its registration on time, indicating it may no longer be operational according to the latest available information.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/LapsedStatus"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "LegalEntityIdentifierRegistrationAuthority",
+    "displayName": "Legal Entity Identifier Registration Authority",
+    "description": "The organization responsible for managing and maintaining the Global LEI System (GLEIF), serving as an appointed ISO RA for ISO 17442, Financial Services - Legal Entity Identifier.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/InternationalRegistriesAndAuthorities/LegalEntityIdentfierRegistrationAuthority"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "MICRegistrationAuthority",
+    "displayName": "MIC Registration Authority",
+    "description": "The official organization responsible for maintaining the ISO 10383 MIC list, ensuring its accuracy and compliance across financial services.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/InternationalRegistriesAndAuthorities/MICRegistrationAuthority"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "BusinessRegistry",
+    "displayName": "Business Registry",
+    "description": "An official record maintained by banks to officially register legal entities within their jurisdiction.",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/BusinessRegistries/BusinessRegistry"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  },
+  {
+    "glossary": "Finance Reference Glossary",
+    "name": "TradingVenue",
+    "displayName": "Trading Venue",
+    "description": "An organized marketplace where financial instruments are bought and sold, typically identified by its Market Identifier Code (MIC).",
+    "status": "Draft",
+    "references": [
+      {
+        "name": "FIBO",
+        "endpoint": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/Markets/Exchange"
+      }
+    ],
+    "tags": [
+      {
+        "tagFQN": "Governance.AIDrafted",
+        "source": "Classification"
+      }
+    ]
+  }
+]
