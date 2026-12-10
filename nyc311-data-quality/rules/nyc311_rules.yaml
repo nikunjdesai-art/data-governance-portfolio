@@ -1,0 +1,155 @@
+# NYC 311 Service Requests: data quality rules
+# Each rule: id, name, dimension, check, column(s), severity, threshold (minimum pass rate).
+# "applies_to" narrows the rows a rule is evaluated on (for example, only closed requests).
+dataset: nyc311_service_requests
+source: https://data.cityofnewyork.us/resource/erm2-nwe9
+rules:
+  - id: DQ-01
+    short: unique_key present
+    name: unique_key is present
+    dimension: Completeness
+    check: not_null
+    column: unique_key
+    severity: critical
+    threshold: 1.0
+
+  - id: DQ-02
+    short: unique_key unique
+    name: unique_key has no duplicates
+    dimension: Uniqueness
+    check: unique
+    column: unique_key
+    severity: critical
+    threshold: 1.0
+
+  - id: DQ-03
+    short: created_date valid
+    name: created_date is present and parses as a timestamp
+    dimension: Completeness
+    check: valid_timestamp
+    column: created_date
+    severity: critical
+    threshold: 1.0
+
+  - id: DQ-04
+    short: borough valid
+    name: borough is one of the five NYC boroughs
+    dimension: Validity
+    check: in_set
+    column: borough
+    allowed: [BRONX, BROOKLYN, MANHATTAN, QUEENS, STATEN ISLAND]
+    severity: high
+    threshold: 0.995
+
+  - id: DQ-05
+    short: incident_zip present
+    name: incident_zip is present
+    dimension: Completeness
+    check: not_null
+    column: incident_zip
+    severity: medium
+    threshold: 0.98
+
+  - id: DQ-06
+    short: incident_zip NYC format
+    name: incident_zip is a 5-digit NYC ZIP (100-104, 110-116 prefixes)
+    dimension: Validity
+    check: regex
+    column: incident_zip
+    pattern: '^(10[0-4]|11[0-6])\d{2}$'
+    applies_to: incident_zip_present
+    severity: high
+    threshold: 0.995
+
+  - id: DQ-07
+    short: coordinates present
+    name: latitude and longitude are present
+    dimension: Completeness
+    check: not_null_all
+    columns: [latitude, longitude]
+    severity: medium
+    threshold: 0.98
+
+  - id: DQ-08
+    short: coordinates inside NYC
+    name: coordinates fall inside the NYC bounding box
+    dimension: Validity
+    check: bbox
+    lat: latitude
+    lon: longitude
+    bounds: {lat_min: 40.49, lat_max: 40.92, lon_min: -74.27, lon_max: -73.68}
+    applies_to: coordinates_present
+    severity: high
+    threshold: 0.999
+
+  - id: DQ-09
+    short: status valid
+    name: status is a recognised lifecycle value
+    dimension: Validity
+    check: in_set
+    column: status
+    allowed: [Open, Assigned, In Progress, Pending, Closed]
+    severity: medium
+    threshold: 0.999
+
+  - id: DQ-10
+    short: closed >= created
+    name: closed_date is on or after created_date
+    dimension: Consistency
+    check: column_order
+    earlier: created_date
+    later: closed_date
+    applies_to: closed_date_present
+    severity: high
+    threshold: 0.999
+
+  - id: DQ-11
+    short: Closed has closed_date
+    name: Closed requests have a closed_date
+    dimension: Consistency
+    check: conditional_not_null
+    when: {column: status, equals: Closed}
+    column: closed_date
+    severity: high
+    threshold: 0.999
+
+  - id: DQ-12
+    short: closed_date implies Closed
+    name: Requests with a closed_date are marked Closed
+    dimension: Consistency
+    check: conditional_equals
+    when_not_null: closed_date
+    column: status
+    equals: Closed
+    severity: medium
+    threshold: 0.99
+
+  - id: DQ-13
+    short: board matches borough
+    name: community_board borough matches the borough field
+    dimension: Consistency
+    check: board_matches_borough
+    column: community_board
+    borough_column: borough
+    severity: medium
+    threshold: 0.999
+
+  - id: DQ-14
+    short: no future dates
+    name: No created_date or closed_date in the future (as of run time)
+    dimension: Timeliness
+    check: not_future
+    columns: [created_date, closed_date]
+    severity: high
+    threshold: 1.0
+
+  - id: DQ-15
+    short: closed within 30 days
+    name: No request is left un-Closed more than 30 days after creation
+    dimension: Timeliness
+    check: closed_or_within_days
+    column: created_date
+    status_column: status
+    days: 30
+    severity: medium
+    threshold: 0.95

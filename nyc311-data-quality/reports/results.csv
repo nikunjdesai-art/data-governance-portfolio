@@ -1,0 +1,16 @@
+id,short,rule,dimension,severity,rows_checked,failures,pass_rate,threshold,result
+DQ-01,unique_key present,unique_key is present,Completeness,critical,50000,0,1.0,1.0,PASS
+DQ-02,unique_key unique,unique_key has no duplicates,Uniqueness,critical,50000,0,1.0,1.0,PASS
+DQ-03,created_date valid,created_date is present and parses as a timestamp,Completeness,critical,50000,0,1.0,1.0,PASS
+DQ-04,borough valid,borough is one of the five NYC boroughs,Validity,high,50000,51,0.99898,0.995,PASS
+DQ-05,incident_zip present,incident_zip is present,Completeness,medium,50000,437,0.99126,0.98,PASS
+DQ-06,incident_zip NYC format,"incident_zip is a 5-digit NYC ZIP (100-104, 110-116 prefixes)",Validity,high,49563,2,0.99996,0.995,PASS
+DQ-07,coordinates present,latitude and longitude are present,Completeness,medium,50000,768,0.98464,0.98,PASS
+DQ-08,coordinates inside NYC,coordinates fall inside the NYC bounding box,Validity,high,49232,0,1.0,0.999,PASS
+DQ-09,status valid,status is a recognised lifecycle value,Validity,medium,50000,5,0.9999,0.999,PASS
+DQ-10,closed >= created,closed_date is on or after created_date,Consistency,high,45371,16,0.999647,0.999,PASS
+DQ-11,Closed has closed_date,Closed requests have a closed_date,Consistency,high,50000,0,1.0,0.999,PASS
+DQ-12,closed_date implies Closed,Requests with a closed_date are marked Closed,Consistency,medium,50000,634,0.98732,0.99,FAIL
+DQ-13,board matches borough,community_board borough matches the borough field,Consistency,medium,50000,46,0.99908,0.999,PASS
+DQ-14,no future dates,No created_date or closed_date in the future (as of run time),Timeliness,high,50000,0,1.0,1.0,PASS
+DQ-15,closed within 30 days,No request is left un-Closed more than 30 days after creation,Timeliness,medium,50000,5263,0.89474,0.95,FAIL
